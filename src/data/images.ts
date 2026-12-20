@@ -42,10 +42,51 @@ export const img = Object.fromEntries(
   stock.map((name) => [name, () => `/images/stock/${name}.webp`]),
 ) as Record<StockName, (w?: number) => string>;
 
+/** Home-page hero slider: client-supplied photos (1672×941 WebP) with the caption shown under each. */
+export const heroSlides = [
+  {
+    src: "/images/hero/hero-1-metal-fabrication.webp",
+    alt: "Modern steel and glass building with a metal spiral staircase and paved courtyard",
+    caption: "Metal Fabrication, Architectural and Building Improvement Works",
+  },
+  {
+    src: "/images/hero/hero-2-civil-site-supervision.webp",
+    alt: "Road and bridge construction site with a surveying instrument, excavator, crane and construction drawings",
+    caption: "Civil Engineering, Site Supervision and Construction Management",
+  },
+  {
+    src: "/images/hero/hero-3-structural-rc.webp",
+    alt: "Multi-storey reinforced concrete building frame under construction with tower cranes",
+    caption: "Structural Engineering and Reinforced Concrete Construction",
+  },
+  {
+    src: "/images/hero/hero-4-water-supply.webp",
+    alt: "Water pumping station with large blue valves, pipelines and an elevated water tank",
+    caption: "Water Supply Engineering and Pipeline Infrastructure",
+  },
+  {
+    src: "/images/hero/hero-5-concrete-qc.webp",
+    alt: "Concrete laboratory with a slump cone, digital thermometer, test cubes and a compression testing machine",
+    caption: "Concrete Technology and Construction Quality Control",
+  },
+] as const;
+
 export const images = {
   logo: "/images/logo.png", // brand logo (405×165, white background)
-  hero: "/images/hero.webp", // client-supplied hero photo, pre-mirrored and compressed
-  engineerPortrait: "/placeholders/engineer.svg", // DEMO: replace with real portrait
+  reinforcedConcrete: "/images/projects/reinforced-concrete-site.webp", // real site photograph (reinforcement + formwork)
+  scaffoldingConcrete: "/images/projects/scaffolding-reinforced-concrete.webp", // real site photograph (scaffolding + reinforcement cage)
+  siteEquipment: "/images/projects/building-construction-site-equipment.webp", // real site photograph, PORTRAIT (scaffolding, ladder, concrete mixer)
+  roadsideInspection: "/images/projects/roadside-engineering-inspection.webp", // real site photograph (roadside inspection)
+  civilWorks: "/images/projects/civil-works-equipment-installation.webp", // real site photograph, PORTRAIT (blue facility + steel gantry)
+  siteExcavation: "/images/projects/site-excavation-ground-preparation.webp", // real site photograph (excavated trench, date stamp cropped off)
+  pipelineValve: "/images/projects/roadside-pipeline-valve-installation.webp", // real site photograph (roadside DI pipeline + valve installation)
+  undergroundPipeline: "/images/projects/underground-pipeline-connection.webp", // real site photograph, PORTRAIT (flanged connection + restraint rods on concrete block)
+  spiralStaircase: "/images/projects/metal-spiral-staircase.webp", // real site photograph, PORTRAIT (metal spiral staircase)
+  courtyardPaving: "/images/projects/courtyard-paving-landscape.webp", // real site photograph (interlocking paving block courtyard)
+  rooftopTerrace: "/images/projects/rooftop-terrace-balcony.webp", // real site photograph, PORTRAIT 3:4 (rooftop terrace, safety fencing, balcony railings)
+  slumpTest: "/images/projects/concrete-slump-test.webp", // real site photograph, PORTRAIT 3:4 (concrete slump cone)
+  concreteTemperature: "/images/projects/fresh-concrete-temperature.webp", // real site photograph, PORTRAIT 3:4 (digital probe thermometer in fresh concrete)
+  engineerPortrait: "/images/engineer-kularathne.webp", // real portrait of the engineer (959×1199, 4:5)
   ctaBackground: img.scaffoldCranes(),
   about: img.blueprint(),
   designHero: img.drawingDesk(),

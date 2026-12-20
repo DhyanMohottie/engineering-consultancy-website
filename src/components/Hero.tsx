@@ -1,29 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
-import { images } from "@/data/images";
+import { HeroSlider } from "./HeroSlider";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy text-white">
-      {/* Client-supplied hero photograph */}
-      <Image
-        src={images.hero}
-        alt="Tower cranes and a building under construction at golden hour"
-        fill
-        priority
-        sizes="100vw"
-        quality={75}
-        className="-z-20 object-cover object-center"
-      />
-      {/* Navy overlay for text readability (hero.webp is pre-mirrored so the crane sits right of the text) */}
+    <HeroSlider>
+      {/* Navy overlays keep the text readable over every slide (text sits on the left, so the gradient fades to the right) */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/70 to-navy/5 sm:via-navy/55"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/70 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-navy/85 to-transparent" />
 
-      <div className="container-x flex min-h-[640px] flex-col lg:min-h-[720px] justify-center py-16 sm:py-24">
+      <div className="container-x flex min-h-[700px] flex-col justify-center pb-44 pt-16 sm:min-h-[700px] sm:pb-44 sm:pt-24 lg:min-h-[780px]">
         <div className="max-w-2xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur">
             <GraduationCap className="h-4 w-4 text-gold" aria-hidden />
@@ -52,17 +41,7 @@ export function Hero() {
             </Link>
           </div>
         </div>
-
-        {/* Experience indicator */}
-        <div className="mt-12 flex w-fit items-center gap-4 rounded-xl border border-gold/60 bg-navy/70 px-5 py-4 backdrop-blur sm:absolute sm:bottom-10 sm:right-8 sm:mt-0 lg:right-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-          <span className="font-display text-5xl font-extrabold leading-none text-gold">40+</span>
-          <span className="text-sm font-semibold leading-snug text-white">
-            Years of
-            <br />
-            Construction Experience
-          </span>
-        </div>
       </div>
-    </section>
+    </HeroSlider>
   );
 }

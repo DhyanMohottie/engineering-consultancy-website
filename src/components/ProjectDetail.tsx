@@ -14,14 +14,21 @@ export function ProjectDetail({ p }: { p: Project }) {
         <Link href="/portfolio" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-navy">
           <ArrowLeft className="h-4 w-4" aria-hidden /> Back to Portfolio
         </Link>
-        <DemoNotice className="mb-10">
-          <strong>Demonstration project:</strong> this is a fictional sample entry, not a verified client project. It
-          will be replaced with real project information and photographs.
-        </DemoNotice>
+        {p.sample !== false && (
+          <DemoNotice className="mb-10">
+            <strong>Demonstration project:</strong> this is a fictional sample entry, not a verified client project. It
+            will be replaced with real project information and photographs.
+          </DemoNotice>
+        )}
 
         <div className="grid gap-12 lg:grid-cols-[7fr_5fr]">
           <div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl shadow-xl">
+            <div
+              className={`relative overflow-hidden rounded-2xl shadow-xl ${
+                p.portrait ? "mx-auto max-w-sm lg:mx-0" : "aspect-[16/10]"
+              }`}
+              style={p.portrait ? { aspectRatio: p.photoAspect ?? "501 / 890" } : undefined}
+            >
               <SafeImage src={hero} alt={`${p.title} – main photo`} fill priority sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
             </div>
             {rest.length > 0 && (

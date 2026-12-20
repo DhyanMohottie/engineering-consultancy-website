@@ -1,6 +1,7 @@
 // =====================================================================
-// DEMO CONTENT – every value in this file is fictional sample data.
-// Replace with the real client information before launch.
+// SITE DATA – the engineer's name, qualification and experience are real (supplied by the owner).
+// DEMO CONTENT: phone numbers, e-mail, address/city, hours, social links and the map are fictional
+// sample data. Replace with the real client information before launch.
 // =====================================================================
 
 export const site = {
@@ -13,15 +14,15 @@ export const site = {
     "Professional engineering and building consultancy led by a qualified Civil Engineer with approximately 40 years of construction industry experience.",
 
   engineer: {
-    name: "Eng. Nimal Perera", // DEMO name
-    qualification: "BSc (Hons) in Civil Engineering",
+    name: "L.W Kularathne",
+    qualification: "BSc (Hons) in Civil Engineering (University of Peradeniya)",
     experience: "Approximately 40 Years",
     field: "Civil Engineering & Construction Consultancy",
     location: "Sri Lanka",
   },
 
   contact: {
-    person: "Eng. Nimal Perera",
+    person: "L.W Kularathne",
     phoneDisplay: "+94 77 123 4567",
     phoneHref: "tel:+94771234567",
     whatsappNumber: "94771234567", // digits only, used for wa.me

@@ -21,15 +21,15 @@ export function About() {
           <div className="relative overflow-hidden rounded-2xl shadow-xl">
             <Image
               src={images.engineerPortrait}
-              alt="Portrait placeholder for the consultancy's Civil Engineer"
-              width={800}
-              height={1000}
+              alt="Portrait of L.W Kularathne, Civil Engineer"
+              width={959}
+              height={1199}
               className="h-auto w-full"
             />
-            <span className="absolute bottom-4 left-4 right-4 rounded-md bg-navy/90 px-4 py-3 text-sm text-white">
+            <div className="bg-navy px-5 py-4 text-sm text-white">
               <strong className="block font-display text-base text-gold">{e.name}</strong>
               {e.qualification}
-            </span>
+            </div>
           </div>
 
           <div className="card mt-6 p-6">
@@ -43,7 +43,7 @@ export function About() {
               ))}
             </dl>
             <DemoNotice className="mt-4 !text-xs">
-              Name and unverified details are editable demonstration content. No registrations or memberships are claimed.
+              No professional registrations or memberships are claimed.
             </DemoNotice>
           </div>
         </div>

@@ -105,13 +105,15 @@ export function FeaturedProjects() {
             Professional Portfolio Highlights
           </h2>
           <p className="lead mx-auto mt-6 max-w-2xl leading-8">
-            A selection from our demonstration portfolio of construction and engineering projects.
+            A selection of our construction and engineering projects.
           </p>
         </div>
-        <DemoNotice className="mx-auto mt-8 max-w-3xl">
-          <strong>Demonstration portfolio:</strong> these are fictional sample projects, not verified client work, shown
-          until actual project information is provided.
-        </DemoNotice>
+        {featuredProjects.some((p) => p.sample !== false) && (
+          <DemoNotice className="mx-auto mt-8 max-w-3xl">
+            <strong>Demonstration portfolio:</strong> entries marked &quot;Site Photograph&quot; use a real photograph;
+            any entry marked &quot;Sample Project&quot; is fictional demonstration content, not verified client work.
+          </DemoNotice>
+        )}
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((p) => (
@@ -129,7 +131,7 @@ export function FeaturedProjects() {
   );
 }
 
-export function ProjectCard({ p }: { p: (typeof featuredProjects)[number] }) {
+export function ProjectCard({ p, showCategory = true }: { p: (typeof featuredProjects)[number]; showCategory?: boolean }) {
   return (
     <article className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-xl">
       <Link href={`/portfolio/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
@@ -138,16 +140,17 @@ export function ProjectCard({ p }: { p: (typeof featuredProjects)[number] }) {
           alt=""
           fill
           sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          style={{ objectPosition: p.focus }}
           className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <span className="absolute left-3 top-3 rounded bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-navy">
-          Sample Project
+          {p.sample === false ? "Site Photograph" : "Sample Project"}
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-brand">{p.category}</p>
-        <h3 className="mt-1.5 text-lg font-bold leading-snug">{p.title}</h3>
+        {showCategory && <p className="text-xs font-bold uppercase tracking-wider text-brand">{p.category}</p>}
+        <h3 className={`${showCategory ? "mt-1.5" : ""} text-lg font-bold leading-snug`}>{p.title}</h3>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-ink/70">
           <MapPin className="h-4 w-4" aria-hidden /> {p.location}
         </p>
